@@ -1,0 +1,9 @@
+/* Empty CSS file to satisfy index.html link */
+@import "tailwindcss";
+
+@media print {
+  header, footer, nav { display: none !important; }
+  .print\:hidden { display: none !important; }
+  .print\:block { display: block !important; }
+  main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+}

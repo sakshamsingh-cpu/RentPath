@@ -1,0 +1,590 @@
+[
+  {
+    "id": "app_1",
+    "propertyId": "1",
+    "fullName": "Alexander Sterling",
+    "email": "alex.s@private-equity.com",
+    "phone": "(212) 555-8888",
+    "income": 450000,
+    "employer": "Blackrock Capital",
+    "jobTitle": "Managing Director",
+    "ssnStatus": "Verified",
+    "rentalHistory": {
+      "address": "Central Park South, NY",
+      "duration": "5 Years",
+      "monthlyPayment": "$10,500"
+    },
+    "documents": [
+      {
+        "name": "Passport_Copy.pdf",
+        "type": "ID",
+        "status": "Verified"
+      },
+      {
+        "name": "Income_Statement_2023.pdf",
+        "type": "Income",
+        "status": "Verified"
+      }
+    ],
+    "submittedAt": "2024-09-22T09:00:00Z",
+    "status": "Pending",
+    "unitNumbers": [
+      "Penthouse 4B"
+    ]
+  },
+  {
+    "id": "app_2",
+    "propertyId": "1",
+    "fullName": "Sarah Jenkins",
+    "email": "sarah.j@techcorp.io",
+    "phone": "(212) 555-1234",
+    "income": 280000,
+    "employer": "TechCorp",
+    "jobTitle": "Senior Engineer",
+    "ssnStatus": "Verified",
+    "rentalHistory": {
+      "address": "Brooklyn Heights, NY",
+      "duration": "3 Years",
+      "monthlyPayment": "$6,500"
+    },
+    "documents": [],
+    "submittedAt": "2024-09-23T10:30:00Z",
+    "status": "Pending",
+    "unitNumbers": [
+      "Penthouse 4B"
+    ]
+  },
+  {
+    "id": "app_3",
+    "propertyId": "2",
+    "fullName": "Michael Chen",
+    "email": "m.chen@design.com",
+    "phone": "(310) 555-9999",
+    "income": 320000,
+    "employer": "Design Studio",
+    "jobTitle": "Creative Director",
+    "ssnStatus": "Verified",
+    "rentalHistory": {
+      "address": "Santa Monica, CA",
+      "duration": "2 Years",
+      "monthlyPayment": "$8,000"
+    },
+    "documents": [],
+    "submittedAt": "2024-09-24T14:20:00Z",
+    "status": "Pending",
+    "unitNumbers": [
+      "Main Villa"
+    ]
+  },
+  {
+    "id": "app_4",
+    "propertyId": "1",
+    "fullName": "Emma Wilson",
+    "email": "emma.w@law.com",
+    "phone": "(212) 555-4444",
+    "income": 190000,
+    "employer": "Wilson & Co",
+    "jobTitle": "Partner",
+    "ssnStatus": "Verified",
+    "rentalHistory": {
+      "address": "Upper East Side, NY",
+      "duration": "4 Years",
+      "monthlyPayment": "$7,200"
+    },
+    "documents": [],
+    "submittedAt": "2024-09-25T08:15:00Z",
+    "status": "Pending"
+  },
+  {
+    "id": "app_5",
+    "propertyId": "2",
+    "fullName": "David Miller",
+    "email": "d.miller@finance.com",
+    "phone": "(310) 555-3333",
+    "income": 550000,
+    "employer": "Global Assets",
+    "jobTitle": "VP",
+    "ssnStatus": "Verified",
+    "rentalHistory": {
+      "address": "Malibu, CA",
+      "duration": "6 Years",
+      "monthlyPayment": "$15,000"
+    },
+    "documents": [],
+    "submittedAt": "2024-09-25T11:45:00Z",
+    "status": "Pending"
+  },
+  {
+    "id": "app_6",
+    "propertyId": "1",
+    "fullName": "Olivia Brown",
+    "email": "o.brown@media.com",
+    "phone": "(212) 555-2222",
+    "income": 145000,
+    "employer": "Media Group",
+    "jobTitle": "Producer",
+    "ssnStatus": "Verified",
+    "rentalHistory": {
+      "address": "SoHo, NY",
+      "duration": "2 Years",
+      "monthlyPayment": "$5,800"
+    },
+    "documents": [],
+    "submittedAt": "2024-09-26T16:30:00Z",
+    "status": "Pending"
+  },
+  {
+    "id": "app_7",
+    "propertyId": "1",
+    "fullName": "James Taylor",
+    "email": "j.taylor@edu.com",
+    "phone": "(212) 555-1111",
+    "income": 110000,
+    "employer": "University",
+    "jobTitle": "Professor",
+    "ssnStatus": "Verified",
+    "rentalHistory": {
+      "address": "Morningside Heights, NY",
+      "duration": "10 Years",
+      "monthlyPayment": "$4,200"
+    },
+    "documents": [],
+    "submittedAt": "2024-09-27T09:00:00Z",
+    "status": "Pending"
+  },
+  {
+    "id": "app_8",
+    "propertyId": "2",
+    "fullName": "Sophia Garcia",
+    "email": "s.garcia@art.com",
+    "phone": "(310) 555-0000",
+    "income": 210000,
+    "employer": "Art Gallery",
+    "jobTitle": "Curator",
+    "ssnStatus": "Verified",
+    "rentalHistory": {
+      "address": "Venice, CA",
+      "duration": "3 Years",
+      "monthlyPayment": "$6,000"
+    },
+    "documents": [],
+    "submittedAt": "2024-09-27T13:15:00Z",
+    "status": "Pending"
+  },
+  {
+    "id": "app_9",
+    "propertyId": "1",
+    "fullName": "Robert Martinez",
+    "email": "r.martinez@health.com",
+    "phone": "(212) 555-7777",
+    "income": 380000,
+    "employer": "Hospital",
+    "jobTitle": "Surgeon",
+    "ssnStatus": "Verified",
+    "rentalHistory": {
+      "address": "Chelsea, NY",
+      "duration": "5 Years",
+      "monthlyPayment": "$9,500"
+    },
+    "documents": [],
+    "submittedAt": "2024-09-28T10:45:00Z",
+    "status": "Pending"
+  },
+  {
+    "id": "app_10",
+    "propertyId": "2",
+    "fullName": "Isabella Lee",
+    "email": "i.lee@fashion.com",
+    "phone": "(310) 555-6666",
+    "income": 175000,
+    "employer": "Fashion House",
+    "jobTitle": "Designer",
+    "ssnStatus": "Verified",
+    "rentalHistory": {
+      "address": "West Hollywood, CA",
+      "duration": "2 Years",
+      "monthlyPayment": "$5,200"
+    },
+    "documents": [],
+    "submittedAt": "2024-09-28T15:30:00Z",
+    "status": "Pending"
+  },
+  {
+    "id": "app_11",
+    "propertyId": "1",
+    "fullName": "William Davis",
+    "email": "w.davis@consulting.com",
+    "phone": "(212) 555-5555",
+    "income": 260000,
+    "employer": "Consulting Firm",
+    "jobTitle": "Partner",
+    "ssnStatus": "Verified",
+    "rentalHistory": {
+      "address": "Gramercy Park, NY",
+      "duration": "4 Years",
+      "monthlyPayment": "$8,500"
+    },
+    "documents": [],
+    "submittedAt": "2024-09-29T08:00:00Z",
+    "status": "Pending"
+  },
+  {
+    "id": "app_12",
+    "propertyId": "1",
+    "fullName": "Mia Rodriguez",
+    "email": "m.rodriguez@marketing.com",
+    "phone": "(212) 555-4444",
+    "income": 130000,
+    "employer": "Marketing Agency",
+    "jobTitle": "Director",
+    "ssnStatus": "Verified",
+    "rentalHistory": {
+      "address": "Williamsburg, NY",
+      "duration": "3 Years",
+      "monthlyPayment": "$4,800"
+    },
+    "documents": [],
+    "submittedAt": "2024-09-29T11:15:00Z",
+    "status": "Pending"
+  },
+  {
+    "id": "app_13",
+    "propertyId": "2",
+    "fullName": "Ethan Hernandez",
+    "email": "e.hernandez@music.com",
+    "phone": "(310) 555-3333",
+    "income": 195000,
+    "employer": "Record Label",
+    "jobTitle": "A&R",
+    "ssnStatus": "Verified",
+    "rentalHistory": {
+      "address": "Silver Lake, CA",
+      "duration": "2 Years",
+      "monthlyPayment": "$4,500"
+    },
+    "documents": [],
+    "submittedAt": "2024-09-30T14:45:00Z",
+    "status": "Pending"
+  },
+  {
+    "id": "app_14",
+    "propertyId": "1",
+    "fullName": "Charlotte Moore",
+    "email": "c.moore@realestate.com",
+    "phone": "(212) 555-2222",
+    "income": 310000,
+    "employer": "Real Estate Group",
+    "jobTitle": "Broker",
+    "ssnStatus": "Verified",
+    "rentalHistory": {
+      "address": "Tribeca, NY",
+      "duration": "6 Years",
+      "monthlyPayment": "$12,000"
+    },
+    "documents": [],
+    "submittedAt": "2024-09-30T17:00:00Z",
+    "status": "Pending"
+  },
+  {
+    "id": "app_15",
+    "propertyId": "2",
+    "fullName": "Benjamin Clark",
+    "email": "b.clark@sports.com",
+    "phone": "(310) 555-1111",
+    "income": 240000,
+    "employer": "Sports Agency",
+    "jobTitle": "Agent",
+    "ssnStatus": "Verified",
+    "rentalHistory": {
+      "address": "Brentwood, CA",
+      "duration": "4 Years",
+      "monthlyPayment": "$7,500"
+    },
+    "documents": [],
+    "submittedAt": "2024-10-01T09:30:00Z",
+    "status": "Pending"
+  },
+  {
+    "id": "app_16",
+    "propertyId": "1",
+    "fullName": "Amelia Lewis",
+    "email": "a.lewis@tech.com",
+    "phone": "(212) 555-0000",
+    "income": 220000,
+    "employer": "Tech Startup",
+    "jobTitle": "CTO",
+    "ssnStatus": "Verified",
+    "rentalHistory": {
+      "address": "Greenwich Village, NY",
+      "duration": "3 Years",
+      "monthlyPayment": "$6,800"
+    },
+    "documents": [],
+    "submittedAt": "2024-10-01T13:45:00Z",
+    "status": "Pending"
+  },
+  {
+    "id": "app_17",
+    "propertyId": "1",
+    "fullName": "Lucas Walker",
+    "email": "l.walker@finance.com",
+    "phone": "(212) 555-9999",
+    "income": 420000,
+    "employer": "Hedge Fund",
+    "jobTitle": "Analyst",
+    "ssnStatus": "Verified",
+    "rentalHistory": {
+      "address": "Battery Park City, NY",
+      "duration": "5 Years",
+      "monthlyPayment": "$11,000"
+    },
+    "documents": [],
+    "submittedAt": "2024-10-02T10:15:00Z",
+    "status": "Pending"
+  },
+  {
+    "id": "app_18",
+    "propertyId": "2",
+    "fullName": "Harper Hall",
+    "email": "h.hall@entertainment.com",
+    "phone": "(310) 555-8888",
+    "income": 185000,
+    "employer": "Studio",
+    "jobTitle": "Executive",
+    "ssnStatus": "Verified",
+    "rentalHistory": {
+      "address": "Burbank, CA",
+      "duration": "2 Years",
+      "monthlyPayment": "$4,200"
+    },
+    "documents": [],
+    "submittedAt": "2024-10-02T15:00:00Z",
+    "status": "Pending"
+  },
+  {
+    "propertyId": "44",
+    "fullName": "saksham",
+    "email": "hjgchxd@fesiugy",
+    "phone": "(847) 839-2837",
+    "income": 0,
+    "employer": "Not provided",
+    "jobTitle": "Not provided",
+    "ssnStatus": "Pending",
+    "rentalHistory": {
+      "address": "fgtyfutjfu",
+      "duration": "Not provided",
+      "monthlyPayment": "Not provided"
+    },
+    "documents": [],
+    "unitNumbers": [],
+    "id": "app_ckokksyul",
+    "submittedAt": "2026-03-26T19:24:40.667Z",
+    "status": "Approved"
+  },
+  {
+    "propertyId": "44",
+    "fullName": "wevsfdb",
+    "email": "swdafrdgt@345",
+    "phone": "(928) 374-6738",
+    "income": 0,
+    "employer": "Not provided",
+    "jobTitle": "Not provided",
+    "ssnStatus": "Pending",
+    "rentalHistory": {
+      "address": "wda",
+      "duration": "Not provided",
+      "monthlyPayment": "Not provided"
+    },
+    "documents": [],
+    "unitNumbers": [],
+    "id": "app_ov64yttny",
+    "submittedAt": "2026-03-26T19:25:34.690Z",
+    "status": "Approved"
+  },
+  {
+    "propertyId": "44",
+    "fullName": "sdxwedf",
+    "email": "wedr@e4r",
+    "phone": "(564) 738-4758",
+    "income": 0,
+    "employer": "Not provided",
+    "jobTitle": "Not provided",
+    "ssnStatus": "Pending",
+    "rentalHistory": {
+      "address": "Not provided",
+      "duration": "Not provided",
+      "monthlyPayment": "Not provided"
+    },
+    "documents": [],
+    "unitNumbers": [],
+    "id": "app_nls00772h",
+    "submittedAt": "2026-03-26T19:35:24.623Z",
+    "status": "Pending"
+  },
+  {
+    "propertyId": "37",
+    "fullName": "Test Tenant",
+    "email": "t@example.com",
+    "phone": "1234567890",
+    "income": 50000,
+    "employer": "ACME",
+    "jobTitle": "Eng",
+    "ssnStatus": "Pending",
+    "rentalHistory": {
+      "address": "A",
+      "duration": "1y",
+      "monthlyPayment": "1000"
+    },
+    "documents": [],
+    "unitNumbers": [
+      "U1"
+    ],
+    "id": "app_ybkzv4eme",
+    "submittedAt": "2026-03-26T19:37:19.085Z",
+    "status": "Pending"
+  },
+  {
+    "propertyId": "44",
+    "fullName": "asdfc",
+    "email": "wsd@wsdf",
+    "phone": "(684) 684-6846",
+    "income": 0,
+    "employer": "Not provided",
+    "jobTitle": "Not provided",
+    "ssnStatus": "Pending",
+    "rentalHistory": {
+      "address": "Not provided",
+      "duration": "Not provided",
+      "monthlyPayment": "Not provided"
+    },
+    "documents": [],
+    "unitNumbers": [],
+    "id": "app_vl237kamn",
+    "submittedAt": "2026-03-26T19:39:11.723Z",
+    "status": "Pending"
+  },
+  {
+    "propertyId": "44",
+    "fullName": "wsdf",
+    "email": "def@cvfv",
+    "phone": "(384) 738-4747",
+    "income": 0,
+    "employer": "Not provided",
+    "jobTitle": "Not provided",
+    "ssnStatus": "Pending",
+    "rentalHistory": {
+      "address": "Not provided",
+      "duration": "Not provided",
+      "monthlyPayment": "Not provided"
+    },
+    "documents": [],
+    "unitNumbers": [],
+    "id": "app_6ly99m6rk",
+    "submittedAt": "2026-03-26T19:43:43.307Z",
+    "status": "Pending"
+  },
+  {
+    "propertyId": "44",
+    "fullName": "sdf",
+    "email": "admnv@wef",
+    "phone": "(345) 678-3923",
+    "income": 0,
+    "employer": "Not provided",
+    "jobTitle": "Not provided",
+    "ssnStatus": "Pending",
+    "rentalHistory": {
+      "address": "Not provided",
+      "duration": "Not provided",
+      "monthlyPayment": "Not provided"
+    },
+    "documents": [],
+    "unitNumbers": [],
+    "id": "app_jwtzo07rl",
+    "submittedAt": "2026-03-26T19:44:43.079Z",
+    "status": "Pending"
+  },
+  {
+    "propertyId": "44",
+    "landlordId": "1",
+    "fullName": "sdwef",
+    "email": "sadr@we",
+    "phone": "(684) 848-6468",
+    "income": 0,
+    "employer": "Not provided",
+    "jobTitle": "Not provided",
+    "ssnStatus": "Pending",
+    "rentalHistory": {
+      "address": "Not provided",
+      "duration": "Not provided",
+      "monthlyPayment": "Not provided"
+    },
+    "documents": [],
+    "unitNumbers": [],
+    "id": "app_f3gck0q81",
+    "submittedAt": "2026-03-26T19:51:35.280Z",
+    "status": "Pending"
+  },
+  {
+    "propertyId": "44",
+    "landlordId": "1",
+    "fullName": "asdcvf",
+    "email": "sdfd@sdf",
+    "phone": "(846) 846-8468",
+    "income": 0,
+    "employer": "Not provided",
+    "jobTitle": "Not provided",
+    "ssnStatus": "Pending",
+    "rentalHistory": {
+      "address": "Not provided",
+      "duration": "Not provided",
+      "monthlyPayment": "Not provided"
+    },
+    "documents": [],
+    "unitNumbers": [],
+    "id": "app_pn0zb5qnz",
+    "submittedAt": "2026-03-26T19:58:44.421Z",
+    "status": "Pending"
+  },
+  {
+    "propertyId": "44",
+    "landlordId": "1",
+    "fullName": "asdcvf",
+    "email": "sdfd@sdf",
+    "phone": "(846) 846-8468",
+    "income": 0,
+    "employer": "Not provided",
+    "jobTitle": "Not provided",
+    "ssnStatus": "Pending",
+    "rentalHistory": {
+      "address": "Not provided",
+      "duration": "Not provided",
+      "monthlyPayment": "Not provided"
+    },
+    "documents": [],
+    "unitNumbers": [],
+    "id": "app_8qgufzl3r",
+    "submittedAt": "2026-03-26T20:00:00.871Z",
+    "status": "Pending"
+  },
+  {
+    "propertyId": "44",
+    "landlordId": "1",
+    "fullName": "wascmhbd",
+    "email": "sadf@esjdfchb",
+    "phone": "(238) 977-8930",
+    "income": 0,
+    "employer": "Not provided",
+    "jobTitle": "Not provided",
+    "ssnStatus": "Pending",
+    "rentalHistory": {
+      "address": "Not provided",
+      "duration": "Not provided",
+      "monthlyPayment": "Not provided"
+    },
+    "documents": [],
+    "unitNumbers": [],
+    "id": "app_yvlyuk3sj",
+    "submittedAt": "2026-03-26T20:03:20.408Z",
+    "status": "Pending"
+  }
+]

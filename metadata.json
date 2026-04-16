@@ -1,0 +1,7 @@
+{
+  "name": "RentPath Tenant Portal",
+  "description": "A modern, minimalist rental application entry screen designed for US tenants with deterministic property lookup and Google Maps integration.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

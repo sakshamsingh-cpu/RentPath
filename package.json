@@ -1,0 +1,39 @@
+{
+  "name": "rentpath-tenant-portal",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "server": "tsx server.ts",
+    "backend:dev": "node backend/server.js",
+    "migrate:property-image": "node -e \"import('dotenv').then(async ({default:dotenv})=>{const path=(await import('path')).default;const fs=(await import('fs')).default;dotenv.config({path:path.join(process.cwd(),'backend','.env')});dotenv.config({path:path.join(process.cwd(),'.env.local')});const mysql=(await import('mysql2/promise')).default;const sql=fs.readFileSync(path.join(process.cwd(),'backend','sql','property_image_and_document_urls_migration.sql'),'utf8');const db=await mysql.createConnection({host:process.env.DB_HOST||'localhost',port:Number(process.env.DB_PORT||3306),user:process.env.DB_USER||'root',password:process.env.DB_PASSWORD||'root',database:process.env.DB_NAME||'rentpath',multipleStatements:true});await db.query(sql);await db.end();console.log('Migration applied: property_image_and_document_urls_migration.sql');}).catch((err)=>{console.error(err);process.exit(1);});\"",
+    "build": "vite build",
+    "lint": "tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@google/genai": "1.38.0",
+    "@tailwindcss/vite": "^4.2.1",
+    "aws-amplify": "^6.16.4",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.15.3",
+    "nodemailer": "^8.0.4",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "tailwindcss": "^4.2.1",
+    "tsx": "^4.21.0"
+  },
+  "devDependencies": {
+    "@rollup/rollup-win32-x64-msvc": "^4.60.0",
+    "@types/node": "^22.14.0",
+    "@types/nodemailer": "^7.0.11",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  }
+}
