@@ -3,6 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import { createServer as createViteServer } from 'vite';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import mysql from 'mysql2/promise';
 import nodemailer from 'nodemailer';
 import { evaluateApplication } from './services/geminiService.ts';
@@ -247,7 +248,7 @@ const formatProperty = async (row: any) => ({
     lastActivity: row.created_at ? String(row.created_at).slice(0, 10) : 'Just now'
 });
 
-async function startServer() {
+export async function createApp() {
     try {
         console.log('[Server] Setting up Express...');
         const app = express();
@@ -376,6 +377,56 @@ async function startServer() {
                     const aiResult = await evaluateApplication(application.formData, application.documents);
                     const av = aiResult.address_verification;
                     const flagsForDb = [...(aiResult.flags || [])];
+
+                    // Income-to-rent rule: require ~3x–4x coverage
+                    let adjustedScore = aiResult.score;
+                    let adjustedReasoning = aiResult.reasoning || '';
+                    try {
+                        const [propRowsForAi] = await db.query(
+                            'SELECT monthly_rent FROM properties WHERE property_id = ? LIMIT 1',
+                            [Number(propertyId)]
+                        );
+                        const monthlyRent = Number((propRowsForAi as any[])[0]?.monthly_rent || 0);
+                        const incomeMonthly = Number(application.income) || 0;
+                        if (monthlyRent > 0 && incomeMonthly > 0) {
+                            const incomeToRent = incomeMonthly / monthlyRent;
+                            const flagLow = 'income_below_3x_rent';
+                            const flagBorderline = 'income_between_3x_and_4x_rent';
+                            if (incomeToRent < 3) {
+                                if (!flagsForDb.some((f) => String(f) === flagLow)) {
+                                    flagsForDb.push(flagLow);
+                                }
+                                adjustedScore = Math.min(adjustedScore, 40);
+                                const note = `Income-to-rent ratio is ${incomeToRent.toFixed(
+                                    1
+                                )}x, below the recommended 3x rent threshold.`;
+                                adjustedReasoning = adjustedReasoning
+                                    ? `${adjustedReasoning}\n\n[Income coverage] ${note}`
+                                    : `[Income coverage] ${note}`;
+                            } else if (incomeToRent < 4) {
+                                if (!flagsForDb.some((f) => String(f) === flagBorderline)) {
+                                    flagsForDb.push(flagBorderline);
+                                }
+                                adjustedScore = Math.min(adjustedScore, 65);
+                                const note = `Income-to-rent ratio is ${incomeToRent.toFixed(
+                                    1
+                                )}x, between 3x and 4x guideline.`;
+                                adjustedReasoning = adjustedReasoning
+                                    ? `${adjustedReasoning}\n\n[Income coverage] ${note}`
+                                    : `[Income coverage] ${note}`;
+                            } else {
+                                const note = `Income-to-rent ratio is ${incomeToRent.toFixed(
+                                    1
+                                )}x, meeting or exceeding the 3x–4x guideline.`;
+                                adjustedReasoning = adjustedReasoning
+                                    ? `${adjustedReasoning}\n\n[Income coverage] ${note}`
+                                    : `[Income coverage] ${note}`;
+                            }
+                        }
+                    } catch (ratioErr) {
+                        console.warn('[AI Underwriting] Income/rent ratio check failed:', ratioErr);
+                    }
+
                     const addressHighRisk = !av.is_real_residential || !av.match_with_documents;
                     if (addressHighRisk && !flagsForDb.some((f) => /high\s*risk/i.test(String(f)))) {
                         flagsForDb.push('High Risk');
@@ -383,15 +434,15 @@ async function startServer() {
                     await db.query(
                         `UPDATE applications SET ai_risk_score = ?, ai_verdict = ?, ai_analysis_summary = ?, ai_flags = ?, ai_address_verification = ? WHERE app_id = ?`,
                         [
-                            aiResult.score,
+                            adjustedScore,
                             aiResult.verdict,
-                            aiResult.reasoning,
+                            adjustedReasoning,
                             JSON.stringify(flagsForDb),
                             JSON.stringify(av),
                             appId,
                         ]
                     );
-                    if (aiResult.score > 70) {
+                    if (adjustedScore > 70) {
                         await db.query(`UPDATE applications SET status = 'Review' WHERE app_id = ? AND status = 'Pending'`, [appId]);
                     }
                     const noteBody =
@@ -832,14 +883,26 @@ async function startServer() {
             console.log('[Server] Vite middleware integrated.');
         }
 
-        const PORT = Number(process.env.PORT || 3000);
-        app.listen(PORT, '0.0.0.0', () => {
-            console.log(`[Server] RentPath API running on http://0.0.0.0:${PORT}`);
-        });
+        return app;
     } catch (error) {
         console.error('[Server] Fatal error during startup:', error);
-        process.exit(1);
+        throw error;
     }
 }
 
-startServer();
+export async function startServer() {
+    const app = await createApp();
+    const PORT = Number(process.env.PORT || 3000);
+    app.listen(PORT, '0.0.0.0', () => {
+        console.log(`[Server] RentPath API running on http://0.0.0.0:${PORT}`);
+    });
+}
+
+const entryFile = process.argv[1] ? path.resolve(process.argv[1]) : '';
+const currentFile = path.resolve(fileURLToPath(import.meta.url));
+if (entryFile && entryFile === currentFile) {
+    startServer().catch((error) => {
+        console.error('[Server] Failed to start server:', error);
+        process.exit(1);
+    });
+}

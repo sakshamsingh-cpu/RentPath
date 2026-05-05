@@ -1,23 +1,38 @@
-# Amplify + S3 Setup
+# Amplify Fullstack Setup (Frontend + Backend)
 
-## 1) Create resources in AWS
+## 1) Frontend hosting in Amplify
 
-1. Create an S3 bucket (for example `rentpath-uploads-prod`).
-2. Create a Cognito Identity Pool with unauthenticated identities enabled.
-3. Attach an IAM role policy for unauthenticated users that allows:
-   - `s3:PutObject`
-   - `s3:GetObject`
-   - `s3:ListBucket`
-   on your uploads bucket/prefix.
-4. Add CORS rules to the S3 bucket for your frontend origin.
+1. Connect this repository to AWS Amplify Hosting.
+2. Amplify uses `amplify.yml` in the repo root to deploy both backend and frontend.
+3. Set frontend environment variables in Amplify:
+   - `VITE_BACKEND_URL` (use backend output `apiEndpoint` value)
+   - `VITE_AWS_REGION`
+   - `VITE_AWS_S3_BUCKET`
+   - `VITE_AWS_IDENTITY_POOL_ID`
 
-## 2) Configure local environment
+## 2) Backend on Amplify (Lambda + HTTP API)
 
-Copy `.env.example` to `.env.local` and set:
+This repo now includes:
 
-- `VITE_AWS_REGION`
-- `VITE_AWS_S3_BUCKET`
-- `VITE_AWS_IDENTITY_POOL_ID`
+- `amplify/backend.ts` for backend infrastructure
+- `amplify/functions/api/handler.ts` Lambda handler wrapping Express app
+- `amplify/functions/api/resource.ts` function definition
+
+Set backend function environment variables in Amplify:
+
+- `DB_HOST`
+- `DB_PORT`
+- `DB_USER`
+- `DB_PASSWORD`
+- `DB_NAME`
+- `SMTP_HOST`
+- `SMTP_PORT`
+- `SMTP_USER`
+- `SMTP_PASS`
+- `SMTP_FROM`
+- `GEMINI_API_KEY` (if used)
+
+For Aurora private access, attach the function to the same VPC/subnets and allow SG connectivity on `5432`.
 
 ## 3) Run DB migration (property custom image persistence)
 
@@ -27,12 +42,12 @@ Run:
 
 This adds `properties.property_image` so Add Listing custom uploads are saved.
 
-## 4) What is stored now
+## 4) Local development
 
-- Application uploads (docs/photos): uploaded to S3, and API stores metadata + `url` and `key` in `applications.documents`.
-- Listing custom image (Add Listing / Edit): uploaded to S3 and saved in `properties.property_image`.
+- Start frontend: `npm run dev`
+- Start local API: `npm run server`
 
 ## 5) Deploy
 
-- Deploy frontend (Vercel/Amplify Hosting/etc.) with the same `VITE_*` variables.
-- Deploy backend/API and ensure it points to the migrated MySQL database.
+- Amplify pipeline deploys backend (`npx ampx pipeline-deploy`) and frontend (`npm run build`) using `amplify.yml`.
+- After deployment, use backend output `apiEndpoint` as `VITE_BACKEND_URL`.

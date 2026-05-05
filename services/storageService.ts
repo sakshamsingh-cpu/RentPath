@@ -1,12 +1,27 @@
 import { uploadData, getUrl } from 'aws-amplify/storage';
 
+const identityPoolPattern = /^[\w-]+:[0-9a-f-]+$/;
+
+const normalizeIdentityPoolId = (value?: string) => {
+  if (!value) return '';
+  const trimmed = value.trim().replace(/^['"]|['"]$/g, '');
+  const [region, uuid] = trimmed.split(':');
+  if (!region || !uuid) return trimmed;
+  return `${region}:${uuid.toLowerCase()}`;
+};
+
 const missingAmplifyEnvVars = () => {
   const required = [
     'VITE_AWS_REGION',
     'VITE_AWS_S3_BUCKET',
     'VITE_AWS_IDENTITY_POOL_ID',
   ];
-  return required.filter((k) => !import.meta.env[k]);
+  const missing = required.filter((k) => !import.meta.env[k]);
+  const normalizedIdentityPoolId = normalizeIdentityPoolId(import.meta.env.VITE_AWS_IDENTITY_POOL_ID);
+  if (normalizedIdentityPoolId && !identityPoolPattern.test(normalizedIdentityPoolId)) {
+    missing.push('VITE_AWS_IDENTITY_POOL_ID(invalid format)');
+  }
+  return missing;
 };
 
 const sanitizeName = (name: string) =>

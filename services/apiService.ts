@@ -1,7 +1,8 @@
 
 import { LandlordProperty, TenantApplication, ApplicationNote } from "../types";
 
-const API_BASE_URL = '/api';
+const backendBase = (import.meta.env.VITE_BACKEND_URL || '').trim().replace(/\/+$/, '');
+const API_BASE_URL = backendBase ? `${backendBase}/api` : '/api';
 
 export const apiService = {
   /**

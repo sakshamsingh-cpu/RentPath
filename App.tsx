@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { Layout } from './components/Layout';
 import { PropertyDisplay } from './components/PropertyDisplay';
 import { ApplicationForm } from './components/ApplicationForm';
@@ -127,24 +127,43 @@ export const App: React.FC = () => {
   const [landlordUser, setLandlordUser] = useState<any | null>(getCurrentUser());
   const [landlordAuthView, setLandlordAuthView] = useState<'LOGIN' | 'REGISTER'>('LOGIN');
 
-  useEffect(() => {
-    const loadProperties = async () => {
-      try {
-        localStorage.removeItem('rentpath_local_listings');
-      } catch {
-        /* ignore */
-      }
-      try {
-        const props = await apiService.getProperties();
-        console.log('[App] Tenant search — properties from API:', props.length, props);
-        setAllProperties(props);
-      } catch (err) {
-        console.error('[App] Could not load properties for search:', err);
-        setAllProperties([]);
-      }
-    };
-    loadProperties();
+  const loadProperties = useCallback(async () => {
+    try {
+      localStorage.removeItem('rentpath_local_listings');
+    } catch {
+      /* ignore */
+    }
+    try {
+      const props = await apiService.getProperties();
+      console.log('[App] Tenant search — properties from API:', props.length, props);
+      setAllProperties(props);
+    } catch (err) {
+      console.error('[App] Could not load properties for search:', err);
+      setAllProperties([]);
+    }
   }, []);
+
+  useEffect(() => {
+    loadProperties();
+  }, [loadProperties]);
+
+  useEffect(() => {
+    if (role !== UserRole.TENANT) return;
+    const interval = window.setInterval(() => {
+      loadProperties();
+    }, 10000);
+    const onFocus = () => loadProperties();
+    window.addEventListener('focus', onFocus);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('focus', onFocus);
+    };
+  }, [role, loadProperties]);
+
+  useEffect(() => {
+    if (!isSearching) return;
+    loadProperties();
+  }, [isSearching, loadProperties]);
 
   useEffect(() => {
     if (role !== UserRole.LANDLORD || !getToken()) return;

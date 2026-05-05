@@ -41,8 +41,8 @@ export function openScreeningReport(application: TenantApplication, property: La
   const pick = <T,>(arr: T[]): T => arr[Math.floor(rand() * arr.length)];
 
   const rentValue = parseInt(property.monthlyRent.replace(/[^0-9]/g, '')) || 1500;
-  const incomeMonthly = application.income / 12;
-  const ratio = incomeMonthly / rentValue;
+  const incomeMonthly = application.income; // stored as monthly income
+  const ratio = rentValue > 0 ? incomeMonthly / rentValue : 0;
 
   const tradelineCount = Math.max(2, Math.min(10, Math.round(application.income / 60000)));
   const revolvingCount = Math.max(0, Math.floor(tradelineCount * 0.3));
@@ -394,7 +394,8 @@ ${collectionCount > 0 ? `
     <tr><td style="color:#64748b;padding:4px 12px 4px 0;font-weight:600">Current Address</td><td>${addrLine}</td></tr>
     <tr><td style="color:#64748b;padding:4px 12px 4px 0;font-weight:600">Property Address</td><td>${property.address}</td></tr>
     <tr><td style="color:#64748b;padding:4px 12px 4px 0;font-weight:600">Monthly Rent</td><td>${property.monthlyRent}</td></tr>
-    <tr><td style="color:#64748b;padding:4px 12px 4px 0;font-weight:600">Income-to-Rent Ratio</td><td>${ratio.toFixed(1)}x</td></tr>
+    <tr><td style="color:#64748b;padding:4px 12px 4px 0;font-weight:600">Income-to-Rent Ratio</td><td style="font-weight:700;color:${ratio < 3 ? '#dc2626' : ratio < 4 ? '#f97316' : '#16a34a'}">${ratio.toFixed(1)}x</td></tr>
+    <tr><td style="color:#64748b;padding:4px 12px 4px 0;font-weight:600">Coverage Assessment</td><td style="color:${ratio < 3 ? '#dc2626' : ratio < 4 ? '#f97316' : '#16a34a'}">${ratio < 3 ? 'Below 3x guideline' : ratio < 4 ? 'Between 3x and 4x guideline' : 'Meets 3x–4x guideline'}</td></tr>
     ${hasAi && aiScoreNum !== null ? `<tr><td style="color:#64748b;padding:4px 12px 4px 0;font-weight:600">AI Risk Score (0–100)</td><td style="font-weight:700">${aiScoreNum}</td></tr>
     <tr><td style="color:#64748b;padding:4px 12px 4px 0;font-weight:600">AI Verdict</td><td style="font-weight:700">${escapeHtml(application.aiVerdict || '')}</td></tr>` : ''}
     <tr><td style="color:#64748b;padding:4px 12px 4px 0;font-weight:600">Order Date</td><td>${orderDate}</td></tr>

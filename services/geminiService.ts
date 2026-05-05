@@ -102,6 +102,25 @@ function extractInlineFiles(formData: unknown): { mimeType: string; data: string
   return out;
 }
 
+function extractJsonObject(text: string): string {
+  const trimmed = text.trim();
+  if (trimmed.startsWith("{") && trimmed.endsWith("}")) return trimmed;
+
+  const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
+  if (fenced?.[1]) {
+    const inner = fenced[1].trim();
+    if (inner.startsWith("{") && inner.endsWith("}")) return inner;
+  }
+
+  const start = trimmed.indexOf("{");
+  const end = trimmed.lastIndexOf("}");
+  if (start !== -1 && end !== -1 && end > start) {
+    return trimmed.slice(start, end + 1);
+  }
+
+  throw new Error("Gemini did not return valid JSON");
+}
+
 /**
  * AI underwriting: multimodal Gemini analysis of form JSON + uploaded PDFs/images (base64).
  * Uses structured JSON output. Throws on missing API key or unrecoverable API errors (caller should catch).
@@ -127,7 +146,19 @@ RULES:
 4) Fraud / identity alerts: If the report text mentions alerts such as "Suspicious Address" or "Multiple Phone Numbers" (e.g. page 2 style alerts), add descriptive flags.
 5) Produce an overall risk score 0-100 (100 = lowest risk). Be conservative when collections, charge-offs, or fraud alerts exist.
 
-Return ONLY valid JSON matching the schema. flags must be short snake_case or human-readable strings.`;
+Return ONLY valid JSON with this exact shape:
+{
+  "score": number,
+  "verdict": string,
+  "reasoning": string,
+  "flags": string[],
+  "address_verification": {
+    "is_real_residential": boolean,
+    "match_with_documents": boolean,
+    "details": string
+  }
+}
+flags must be short snake_case or human-readable strings.`;
 
   const textBlock = `${rubric}
 
@@ -151,31 +182,11 @@ ${inlineParts.length} file(s) supplied as binary parts below for visual/PDF read
     "Compare this grounded real-world data against the address text found in the uploaded background report (e.g., the Angelett Macklin PDF).";
 
   const response = await ai.models.generateContent({
-    model: "gemini-1.5-flash",
+    model: "gemini-2.5-flash",
     contents: [{ role: "user", parts }],
     config: {
       systemInstruction,
-      tools: [{ googleSearchRetrieval: {} }],
-      responseMimeType: "application/json",
-      responseSchema: {
-        type: Type.OBJECT,
-        properties: {
-          score: { type: Type.INTEGER },
-          verdict: { type: Type.STRING },
-          reasoning: { type: Type.STRING },
-          flags: { type: Type.ARRAY, items: { type: Type.STRING } },
-          address_verification: {
-            type: Type.OBJECT,
-            properties: {
-              is_real_residential: { type: Type.BOOLEAN },
-              match_with_documents: { type: Type.BOOLEAN },
-              details: { type: Type.STRING },
-            },
-            required: ["is_real_residential", "match_with_documents", "details"],
-          },
-        },
-        required: ["score", "verdict", "reasoning", "flags", "address_verification"],
-      },
+      tools: [{ googleSearch: {} }],
     },
   });
 
@@ -184,7 +195,7 @@ ${inlineParts.length} file(s) supplied as binary parts below for visual/PDF read
     throw new Error("Gemini returned empty response for underwriting");
   }
 
-  const parsed = JSON.parse(text) as Partial<AiUnderwritingResult>;
+  const parsed = JSON.parse(extractJsonObject(text)) as Partial<AiUnderwritingResult>;
   let score = Number(parsed.score);
   if (!Number.isFinite(score)) score = 50;
   score = Math.max(0, Math.min(100, Math.round(score)));
@@ -241,7 +252,7 @@ export async function fetchPropertyByCode(code: string): Promise<PropertyDetails
   const ai = getAi();
 
   const response = await ai.models.generateContent({
-    model: "gemini-3-flash-preview",
+    model: "gemini-2.5-flash",
     contents: `You are an API that retrieves real estate listings. The user is searching for property code: "${normalizedCode}".
                
                INSTRUCTIONS:

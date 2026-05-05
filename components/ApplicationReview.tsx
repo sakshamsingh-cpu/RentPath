@@ -38,9 +38,12 @@ export const ApplicationReview: React.FC<ApplicationReviewProps> = ({ applicatio
     setNotes(prev => prev.filter(n => n.note_id !== noteId));
   };
   const rentValue = parseInt(property.monthlyRent.replace(/[^0-9]/g, ''));
-  const incomeMonthly = application.income / 12;
-  const ratio = (incomeMonthly / rentValue).toFixed(1);
-  const ratioPercentage = Math.min((parseFloat(ratio) / 3) * 100, 100);
+  const incomeMonthly = application.income; // stored as monthly income
+  const ratio = rentValue > 0 ? (incomeMonthly / rentValue).toFixed(1) : '0.0';
+  const ratioNumber = parseFloat(ratio);
+  const ratioPercentage = Math.min((ratioNumber / 4) * 100, 100);
+  const ratioIsLow = ratioNumber > 0 && ratioNumber < 3;
+  const ratioIsBorderline = ratioNumber >= 3 && ratioNumber < 4;
   const estimatedInquiries = Math.max(1, Math.min(15, Math.round(12 - Math.min(parseFloat(ratio), 6))));
   const estimatedCollections = application.documents.length > 0 ? 0 : 1;
   const estimatedTradelines = Math.max(2, Math.min(10, Math.round(application.income / 60000)));
@@ -233,11 +236,29 @@ export const ApplicationReview: React.FC<ApplicationReviewProps> = ({ applicatio
                 <div>
                    <div className="flex justify-between items-end mb-3">
                       <span className="text-[10px] font-bold text-slate-400 uppercase">Rent coverage</span>
-                      <span className="text-2xl font-black text-white">{ratio}x</span>
+                      <span className={`text-2xl font-black ${ratioIsLow ? 'text-red-400' : 'text-white'}`}>{ratio}x</span>
                    </div>
                    <div className="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-                      <div className="h-full bg-blue-500 transition-all duration-1000" style={{ width: `${ratioPercentage}%` }} />
+                      <div
+                        className={`h-full transition-all duration-1000 ${
+                          ratioIsLow ? 'bg-red-500' : ratioIsBorderline ? 'bg-amber-400' : 'bg-blue-500'
+                        }`}
+                        style={{ width: `${ratioPercentage}%` }}
+                      />
                    </div>
+                   {ratioNumber > 0 && (
+                     <p
+                       className={`mt-2 text-[10px] font-bold uppercase tracking-widest ${
+                         ratioIsLow ? 'text-red-400' : ratioIsBorderline ? 'text-amber-400' : 'text-emerald-400'
+                       }`}
+                     >
+                       {ratioIsLow
+                         ? 'Below 3x income-to-rent guideline'
+                         : ratioIsBorderline
+                         ? 'Between 3x and 4x income-to-rent guideline'
+                         : 'Meets 3x–4x income-to-rent guideline'}
+                     </p>
+                   )}
                 </div>
                 <div>
                    <div className="flex justify-between items-end mb-3">
